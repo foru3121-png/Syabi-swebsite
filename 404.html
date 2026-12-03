@@ -3,176 +3,205 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff5ec">
+  <meta name="theme-color" content="#080d36">
   <title>404 - SYABI'S.COM</title>
   <style>
-    :root {
-      --bg: #fff5ec;
-      --card: rgba(255, 255, 255, 0.88);
-      --ink: #392b35;
-      --muted: #786b76;
-      --accent: #d86b82;
-      --accent-dark: #a83f60;
-      --peach: #ffcfb4;
-      --line: rgba(168, 63, 96, 0.14);
-    }
     * { box-sizing: border-box; }
     html, body { min-height: 100%; }
     body {
       margin: 0;
       min-height: 100vh;
+      padding: 28px 18px;
       display: grid;
       place-items: center;
-      padding: 22px;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 12% 14%, rgba(255, 207, 180, .72), transparent 34%),
-        radial-gradient(circle at 90% 82%, rgba(236, 177, 199, .48), transparent 32%),
-        linear-gradient(145deg, #fff8f1 0%, var(--bg) 52%, #fff0f4 100%);
       overflow-x: hidden;
-    }
-    .decor {
-      position: fixed;
-      border-radius: 50%;
-      pointer-events: none;
-      filter: blur(1px);
-      opacity: .55;
-      animation: float 7s ease-in-out infinite;
-    }
-    .decor.one { width: 95px; height: 95px; background: #ffd8c2; top: 8%; left: 7%; }
-    .decor.two { width: 62px; height: 62px; background: #f3c5d5; right: 9%; top: 17%; animation-delay: -2s; }
-    .decor.three { width: 120px; height: 120px; background: #ffe4d3; bottom: 5%; left: 12%; animation-delay: -4s; }
-    .card {
+      color: #fff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 16%, rgba(226,179,83,.30), transparent 19%),
+        radial-gradient(ellipse at 88% 23%, rgba(211,162,65,.25), transparent 22%),
+        radial-gradient(ellipse at 82% 82%, rgba(190,139,52,.20), transparent 21%),
+        linear-gradient(135deg, #050927 0%, #111944 48%, #050a2b 100%);
       position: relative;
-      width: min(100%, 470px);
-      padding: clamp(28px, 7vw, 48px) clamp(22px, 6vw, 42px);
+    }
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      inset: -30%;
+      pointer-events: none;
+      opacity: .42;
+      background:
+        radial-gradient(circle, #f6d47c 0 1px, transparent 2px) 0 0 / 47px 53px,
+        radial-gradient(circle, #d9a94f 0 2px, transparent 3px) 20px 15px / 91px 87px;
+      mask-image: linear-gradient(90deg, #000, transparent 37%, transparent 63%, #000);
+    }
+    body::after {
+      opacity: .24;
+      transform: rotate(23deg) scale(1.15);
+      background:
+        repeating-linear-gradient(125deg, transparent 0 100px, rgba(216,174,91,.12) 101px 103px, transparent 104px 205px);
+    }
+    .card {
+      width: min(100%, 600px);
+      position: relative;
+      z-index: 1;
       text-align: center;
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,.9);
-      border-radius: 30px;
-      box-shadow: 0 24px 70px rgba(109, 65, 80, .13), inset 0 1px 0 #fff;
-      backdrop-filter: blur(12px);
-      animation: appear .65s cubic-bezier(.2,.8,.2,1) both;
+      padding: clamp(34px, 7vw, 58px) clamp(22px, 7vw, 58px) 36px;
+      border: 2px solid #e8c86e;
+      border-radius: 58px;
+      background:
+        linear-gradient(145deg, rgba(29,35,74,.91), rgba(5,10,40,.96)),
+        #0b1238;
+      box-shadow:
+        0 0 0 1px rgba(255,226,153,.28) inset,
+        0 0 25px rgba(238,195,91,.28),
+        0 25px 70px rgba(0,0,0,.48);
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(240,207,126,.26);
+      border-radius: 48px;
+      pointer-events: none;
     }
     .brand {
-      margin: 0 0 22px;
-      font-size: clamp(28px, 8vw, 40px);
-      font-weight: 900;
-      letter-spacing: -1.7px;
-      line-height: 1.05;
-      color: var(--accent-dark);
-      overflow-wrap: anywhere;
+      position: relative;
+      margin: 0 0 36px;
+      color: #ffe39a;
+      font: 500 clamp(32px, 8vw, 54px)/1.1 Georgia, "Times New Roman", serif;
+      letter-spacing: -1.5px;
+      text-shadow: 0 2px 18px rgba(255,218,132,.2);
     }
     .icon-wrap {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 20px;
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 26px;
       display: grid;
       place-items: center;
-      border-radius: 32px;
-      background: linear-gradient(145deg, #ffe1d1, #f9d3df);
-      box-shadow: 0 12px 26px rgba(216, 107, 130, .18);
-      transform: rotate(-4deg);
+      border: 2px solid #e7c76e;
+      border-radius: 42px;
+      background: linear-gradient(145deg, rgba(12,19,55,.95), rgba(22,28,66,.7));
+      box-shadow: 0 0 25px rgba(225,185,88,.12), inset 0 0 20px rgba(255,219,132,.06);
+      transform: rotate(-3deg);
     }
-    .icon-wrap svg { width: 62px; height: 62px; transform: rotate(4deg); }
+    .icon-wrap svg { width: 82px; height: 82px; transform: rotate(3deg); }
     .code {
       margin: 0;
-      font-size: 58px;
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -3px;
-      color: var(--accent);
+      color: #ffe39a;
+      font: 500 clamp(76px, 18vw, 112px)/.95 Georgia, "Times New Roman", serif;
+      letter-spacing: -5px;
+      text-shadow: 0 3px 24px rgba(247,204,105,.2);
     }
     h1 {
-      margin: 13px 0 10px;
-      font-size: clamp(21px, 5vw, 27px);
-      line-height: 1.25;
+      margin: 26px 0 20px;
+      color: #fff;
+      font-size: clamp(24px, 5.5vw, 37px);
+      line-height: 1.2;
       font-weight: 800;
     }
     .message {
+      max-width: 440px;
       margin: 0 auto;
-      max-width: 330px;
-      color: var(--muted);
-      font-size: 15px;
+      color: #d7def4;
+      font-size: clamp(17px, 4vw, 23px);
       line-height: 1.7;
     }
     .hint {
-      margin: 9px 0 25px;
-      color: #9a7b87;
-      font-size: 13px;
+      margin: 20px 0 42px;
+      color: #c9d1ed;
+      font-size: clamp(15px, 3.6vw, 20px);
     }
     .actions {
       display: flex;
-      gap: 11px;
-      justify-content: center;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
     }
     .btn {
-      min-width: 142px;
-      border: 0;
-      border-radius: 15px;
-      padding: 14px 19px;
-      font: inherit;
-      font-size: 14px;
-      font-weight: 750;
-      cursor: pointer;
+      width: min(100%, 270px);
+      min-height: 68px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 25px;
+      font: 800 19px/1 system-ui, sans-serif;
       text-decoration: none;
+      cursor: pointer;
       transition: transform .18s ease, box-shadow .18s ease;
     }
     .btn:hover { transform: translateY(-2px); }
     .btn:active { transform: scale(.97); }
     .primary {
-      color: #fff;
-      background: linear-gradient(135deg, #dc7890, #c95375);
-      box-shadow: 0 9px 20px rgba(201, 83, 117, .24);
+      color: #11152b;
+      border: 2px solid #f8df91;
+      background: linear-gradient(180deg, #fff0b5 0%, #e7bd54 100%);
+      box-shadow: 0 8px 22px rgba(220,174,64,.22), inset 0 1px 2px #fff9d9;
     }
     .secondary {
-      color: var(--accent-dark);
-      background: #fff3f0;
-      border: 1px solid var(--line);
+      color: #ffdf8b;
+      border: 2px solid #e6c66c;
+      background: rgba(7,13,43,.48);
     }
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 30px auto 20px;
+      color: #e9ca79;
+      font: 25px Georgia, serif;
+    }
+    .ornament::before, .ornament::after {
+      content: "";
+      width: 27%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d9b85f);
+    }
+    .ornament::after { transform: scaleX(-1); }
     .footer {
-      margin: 26px 0 0;
-      color: #b39aa4;
-      font-size: 11px;
-      letter-spacing: .7px;
+      margin: 0;
+      color: #f5dc98;
+      font-size: clamp(12px, 3vw, 17px);
+      letter-spacing: 1.3px;
+      line-height: 1.6;
     }
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(16px) scale(.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-14px); }
+    @media (max-width: 390px) {
+      body { padding: 18px 12px; }
+      .card { border-radius: 42px; }
+      .icon-wrap { width: 126px; height: 126px; border-radius: 36px; }
+      .hint { margin-bottom: 30px; }
+      .btn { min-height: 60px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
+      *, *::before, *::after { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="decor one"></div>
-  <div class="decor two"></div>
-  <div class="decor three"></div>
-
-  <main class="card" role="main">
+  <main class="card">
     <p class="brand">SYABI'S.COM</p>
+
     <div class="icon-wrap" aria-hidden="true">
-      <svg viewBox="0 0 64 64" fill="none">
-        <path d="M14 20.5A5.5 5.5 0 0 1 19.5 15h25A5.5 5.5 0 0 1 50 20.5v23a5.5 5.5 0 0 1-5.5 5.5h-25A5.5 5.5 0 0 1 14 43.5v-23Z" stroke="#A83F60" stroke-width="3.5"/>
-        <path d="m23 25 18 14M41 25 23 39" stroke="#D86B82" stroke-width="4" stroke-linecap="round"/>
-        <path d="M8 9l4 4M52 9l4 4M8 55l4-4M52 55l4-4" stroke="#A83F60" stroke-width="3" stroke-linecap="round"/>
+      <svg viewBox="0 0 100 100" fill="none">
+        <rect x="18" y="18" width="64" height="64" rx="11" stroke="#F3D47D" stroke-width="6"/>
+        <path d="M36 36 64 64M64 36 36 64" stroke="#F3D47D" stroke-width="6" stroke-linecap="round"/>
+        <path d="m10 10 8 8m64 64 8 8M90 10l-8 8M10 90l8-8" stroke="#F3D47D" stroke-width="4" stroke-linecap="round"/>
       </svg>
     </div>
+
     <p class="code">404</p>
     <h1>Oops! Page Not Found</h1>
     <p class="message">Sorry, we couldn't find the page you're looking for.</p>
     <p class="hint">Please refresh the page or try again later.</p>
+
     <div class="actions">
       <a class="btn primary" href="/">Go to Home</a>
       <button class="btn secondary" type="button" onclick="window.location.reload()">Try Again</button>
     </div>
+
+    <div class="ornament" aria-hidden="true">❧</div>
     <p class="footer">THANK YOU FOR VISITING SYABI'S.COM</p>
   </main>
 </body>
